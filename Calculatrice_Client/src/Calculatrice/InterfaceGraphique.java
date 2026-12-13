@@ -48,6 +48,71 @@ public class InterfaceGraphique extends JFrame {
 
         panel.add(ecran);
 
+        
+        String[][] touches = 
+        {
+            {"AC", "Effacer", "±", "/"},
+            {"7", "8", "9", "*"},
+            {"4", "5", "6", "-"},
+            {"1", "2", "3", "+"},
+            {"0", "", ".", "="}
+        };
+
+        for (int i = 0; i < 5; i++) 
+        {
+            for (int j = 0; j < 4; j++) 
+            {
+
+                String texte = touches[i][j];
+
+                if (texte.equals("")) 
+                {
+                    continue;
+                }
+
+                JButton bouton = new JButton(texte);
+
+                int x = 20 + j * 82;
+                int y = 209 + i * 66;
+                int largeur = 74;
+
+                if (texte.equals("0")) 
+                {
+                    largeur = 156;
+                }
+
+                bouton.setBounds(x, y, largeur, 56);
+                bouton.setForeground(Color.WHITE);
+                bouton.setBackground(Color.decode("#1E2938"));
+                bouton.setFont(new Font("Inter", Font.PLAIN, 25));
+
+                bouton.setOpaque(true);
+                bouton.setBorderPainted(false);
+                bouton.setFocusPainted(false);
+
+                if (texte.equals("Effacer")) 
+            {
+                    bouton.setFont(new Font("Inter", Font.PLAIN, 14));
+                }
+
+                if (texte.equals("+") || texte.equals("-") ||
+                    texte.equals("*") || texte.equals("/")) 
+                {
+
+                    bouton.setBackground(Color.decode("#465569"));
+                }
+
+                if (texte.equals("=")) 
+                {
+                    bouton.setBackground(Color.decode("#2463EB"));
+                }
+
+                bouton.addActionListener(e -> {resultat.setText(texte);});
+
+                panel.add(bouton);
+            }
+        }
+
         setContentPane(panel);
         pack();
         setLocationRelativeTo(null);
