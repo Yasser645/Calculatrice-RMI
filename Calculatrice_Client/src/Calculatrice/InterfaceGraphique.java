@@ -29,14 +29,28 @@ public class InterfaceGraphique extends JFrame {
         panel.setPreferredSize(new Dimension(360, 590));
         panel.setBackground(Color.decode("#0F1827"));
 
-        JLabel titre = new JLabel("Calcilatrice RMI");
+        JLabel titre = new JLabel("Calculatrice RMI");
         titre.setBounds(20, 20, 300, 50);
         titre.setForeground(Color.WHITE);
         titre.setFont(new Font("Inter",Font.PLAIN,22));
 
         panel.add(titre);
 
-        JPanel ecran = new JPanel();
+        JPanel ecran = new JPanel()
+        {
+            @Override
+            protected void paintComponent(Graphics g)
+            {
+                super.paintComponent(g);
+
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(getBackground());
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 28, 28);
+                g2.dispose();
+            }
+        };
+        ecran.setOpaque(false);
         ecran.setLayout(null);
         ecran.setBounds(20, 65, 320, 128);
         ecran.setBackground(Color.decode("#1E2938"));
@@ -78,7 +92,20 @@ public class InterfaceGraphique extends JFrame {
                     continue;
                 }
 
-                JButton bouton = new JButton(texte);
+                JButton bouton = new JButton(texte)
+                {
+                    @Override
+                    protected void paintComponent(Graphics g)
+                    {
+                        Graphics2D g2 = (Graphics2D) g.create();
+                        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                        g2.setColor(getBackground());
+                        g2.fillRoundRect(0, 0, getWidth(), getHeight(), 24, 24);
+                        g2.dispose();
+
+                        super.paintComponent(g);
+                    }
+                };
 
                 int x = 20 + j * 82;
                 int y = 209 + i * 66;
@@ -94,7 +121,8 @@ public class InterfaceGraphique extends JFrame {
                 bouton.setBackground(Color.decode("#1E2938"));
                 bouton.setFont(new Font("Inter", Font.PLAIN, 25));
 
-                bouton.setOpaque(true);
+                bouton.setContentAreaFilled(false);
+                bouton.setOpaque(false);
                 bouton.setBorderPainted(false);
                 bouton.setMargin(new Insets(0, 0, 0, 0));
                 bouton.setBorder(BorderFactory.createEmptyBorder());
@@ -244,9 +272,9 @@ public class InterfaceGraphique extends JFrame {
                                     break;
                             }
 
-                            operation.setText(premierNombre + " " + operateur + " " + deuxiemeNombre + " =");
+                            operation.setText(formaterNombre(premierNombre) + " " + operateur + " " + formaterNombre(deuxiemeNombre) + " =");
 
-                            resultat.setText(String.valueOf(res));
+                            resultat.setText(formaterNombre(res));
 
                             majConnexion(true);
 
@@ -306,6 +334,19 @@ public class InterfaceGraphique extends JFrame {
             voyant.setForeground(Color.decode("#EF4444"));
             etatServeur.setText("Serveur déconnecté");
         }
+    }
+
+    // format number suppremer .0
+    public String formaterNombre(double nombre) 
+    {
+
+        String texte = String.valueOf(nombre);
+
+        if (texte.endsWith(".0")) {
+            texte = texte.substring(0, texte.length() - 2);
+        }
+
+        return texte;
     }
 
 }
