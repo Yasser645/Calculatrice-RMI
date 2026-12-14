@@ -2,6 +2,7 @@ package Calculatrice;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 
 public class InterfaceGraphique extends JFrame {
 
@@ -9,6 +10,7 @@ public class InterfaceGraphique extends JFrame {
     public JLabel resultat;
     public JLabel operation;
 
+    // etat de l'operation
     public double premierNombre = 0;
     public String operateur = "";
     public boolean nouveauNombre = false;
@@ -55,11 +57,13 @@ public class InterfaceGraphique extends JFrame {
         ecran.setBounds(20, 65, 320, 128);
         ecran.setBackground(Color.decode("#1E2938"));
 
+        //Affichage de l'operation
         operation = new JLabel("", SwingConstants.RIGHT);
         operation.setBounds(20, 12, 280, 30);
         operation.setForeground(Color.decode("#94A3B8"));
         operation.setFont(new Font("Inter", Font.PLAIN, 20));
 
+        //Affichage du resultat
         resultat = new JLabel("0", SwingConstants.RIGHT);
         resultat.setBounds(20, 45, 280, 65);
         resultat.setForeground(Color.WHITE);
@@ -294,6 +298,39 @@ public class InterfaceGraphique extends JFrame {
                         nouveauNombre = true;
                     }
 
+                });
+
+                // au clavier
+                InputMap clavier = panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+                if(texte.equals("AC"))
+                {
+                    clavier.put(KeyStroke.getKeyStroke("ESCAPE"), texte);
+                }
+                
+                else if (texte.equals("Effacer"))
+                {
+                    clavier.put(KeyStroke.getKeyStroke("BACK_SPACE"), texte);
+                }
+                else if (texte.equals("±"))
+                {
+                    clavier.put(KeyStroke.getKeyStroke("B"), texte);
+                }
+                else if (texte.equals("="))
+                {
+                    clavier.put(KeyStroke.getKeyStroke("ENTER"), texte);
+                    clavier.put(KeyStroke.getKeyStroke('='), texte);
+                }
+                else
+                {
+                    clavier.put(KeyStroke.getKeyStroke(texte.charAt(0)), texte);
+                }
+
+                panel.getActionMap().put(texte, new AbstractAction()
+                {
+                    public void actionPerformed(ActionEvent e)
+                    {
+                        bouton.doClick();
+                    }
                 });
 
                 panel.add(bouton);

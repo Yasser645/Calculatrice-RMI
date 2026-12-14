@@ -4,6 +4,7 @@ import java.rmi.server.UnicastRemoteObject;
 import java.rmi.RemoteException;
 
 public class CalculatriceImpl extends UnicastRemoteObject implements CalculatriceInf{
+    
     public CalculatriceImpl() throws RemoteException {
         super();
     }
