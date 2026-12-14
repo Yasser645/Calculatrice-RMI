@@ -88,10 +88,12 @@ public class InterfaceGraphique extends JFrame {
 
                 bouton.setOpaque(true);
                 bouton.setBorderPainted(false);
+                bouton.setMargin(new Insets(0, 0, 0, 0));
+                bouton.setBorder(BorderFactory.createEmptyBorder());
                 bouton.setFocusPainted(false);
 
                 if (texte.equals("Effacer")) 
-            {
+                {
                     bouton.setFont(new Font("Inter", Font.PLAIN, 14));
                 }
 
@@ -107,7 +109,72 @@ public class InterfaceGraphique extends JFrame {
                     bouton.setBackground(Color.decode("#2463EB"));
                 }
 
-                bouton.addActionListener(e -> {resultat.setText(texte);});
+                // ActionListener pour les boutons
+                bouton.addActionListener(e -> {
+
+                    if (texte.matches("[0-9]")) 
+                    {
+
+                        if (resultat.getText().equals("0")) 
+                        {
+                            resultat.setText(texte);
+                        } 
+                        else 
+                        {
+                            resultat.setText(resultat.getText() + texte);
+                        }
+
+                    }
+
+                    if (texte.equals("AC")) 
+                    {
+                        resultat.setText("0");
+                        operation.setText("");
+                    }
+
+                    if (texte.equals(".")) 
+                    {
+                        if (!resultat.getText().contains(".")) 
+                        {
+                            resultat.setText(resultat.getText() + ".");
+                        }
+                    }
+                    if (texte.equals("Effacer")) {
+
+                        String nombre = resultat.getText();
+
+                        if (nombre.length() > 1 && !nombre.equals("-0")) 
+                        {
+                            nombre = nombre.substring(0, nombre.length() - 1);
+
+                            if (nombre.equals("-")) 
+                            {
+                                nombre = "0";
+                            }
+
+                            resultat.setText(nombre);
+                        } 
+                        else 
+                        {
+                            resultat.setText("0");
+                        }
+                    }
+                    // Pour le botton +/-
+                    if (texte.equals("±")) 
+                    {
+
+                        String nombre = resultat.getText();
+
+                        if (nombre.startsWith("-")) {
+                            resultat.setText(nombre.substring(1));
+                        } 
+                        else if (!nombre.equals("0")) 
+                        {
+                            resultat.setText("-" + nombre);
+                        }
+                    }
+
+                });
 
                 panel.add(bouton);
             }
