@@ -13,6 +13,10 @@ public class InterfaceGraphique extends JFrame {
     public String operateur = "";
     public boolean nouveauNombre = false;
 
+    // etat de serveur 
+    public JLabel voyant;
+    public JLabel etatServeur;
+
     public InterfaceGraphique(CalculatriceInf calc) {
 
         this.calc = calc;
@@ -244,6 +248,8 @@ public class InterfaceGraphique extends JFrame {
 
                             resultat.setText(String.valueOf(res));
 
+                            majConnexion(true);
+
                         } catch (ArithmeticException ex) {
 
                             operation.setText("Division par zero");
@@ -253,6 +259,7 @@ public class InterfaceGraphique extends JFrame {
 
                             operation.setText("Erreur de connexion");
                             resultat.setText("0");
+                            majConnexion(false);
                         }
 
                         operateur = "";
@@ -265,12 +272,40 @@ public class InterfaceGraphique extends JFrame {
             }
         }
 
+        voyant = new JLabel("●");
+        voyant.setBounds(20, 545, 20, 24);
+        voyant.setForeground(Color.decode("#22C55E"));
+        voyant.setFont(new Font("Inter", Font.PLAIN, 20));
+
+        etatServeur = new JLabel("Serveur connecté");
+        etatServeur.setBounds(42, 545, 280, 24);
+        etatServeur.setForeground(Color.decode("#94A3B8"));
+        etatServeur.setFont(new Font("Inter", Font.PLAIN, 16));
+
+        panel.add(voyant);
+        panel.add(etatServeur);
+
         setContentPane(panel);
         pack();
         setLocationRelativeTo(null);
         setVisible(true);
 
 
+    }
+
+    // mehtode l'etat du serveur
+    public void majConnexion(boolean connecte) {
+
+        if (connecte) 
+        {
+            voyant.setForeground(Color.decode("#22C55E"));
+            etatServeur.setText("Serveur connecté");
+        } 
+        else 
+        {
+            voyant.setForeground(Color.decode("#EF4444"));
+            etatServeur.setText("Serveur déconnecté");
+        }
     }
 
 }
