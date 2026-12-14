@@ -9,6 +9,10 @@ public class InterfaceGraphique extends JFrame {
     public JLabel resultat;
     public JLabel operation;
 
+    public double premierNombre = 0;
+    public String operateur = "";
+    public boolean nouveauNombre = false;
+
     public InterfaceGraphique(CalculatriceInf calc) {
 
         this.calc = calc;
@@ -115,6 +119,13 @@ public class InterfaceGraphique extends JFrame {
                     if (texte.matches("[0-9]")) 
                     {
 
+                        if (nouveauNombre) 
+                        {
+                            resultat.setText("0");
+                            operation.setText("");
+                            nouveauNombre = false;
+                        }
+
                         if (resultat.getText().equals("0")) 
                         {
                             resultat.setText(texte);
@@ -123,17 +134,27 @@ public class InterfaceGraphique extends JFrame {
                         {
                             resultat.setText(resultat.getText() + texte);
                         }
-
                     }
 
                     if (texte.equals("AC")) 
                     {
                         resultat.setText("0");
                         operation.setText("");
+                        premierNombre = 0;
+                        operateur = "";
+                        nouveauNombre = false;
                     }
 
                     if (texte.equals(".")) 
                     {
+
+                        if (nouveauNombre) 
+                        {
+                            resultat.setText("0");
+                            operation.setText("");
+                            nouveauNombre = false;
+                        }
+
                         if (!resultat.getText().contains(".")) 
                         {
                             resultat.setText(resultat.getText() + ".");
@@ -172,6 +193,70 @@ public class InterfaceGraphique extends JFrame {
                         {
                             resultat.setText("-" + nombre);
                         }
+                    }
+                    
+                    if (texte.equals("+") || texte.equals("-") ||
+                        texte.equals("*") || texte.equals("/")) 
+                    {
+
+                        if (operateur.equals("")) 
+                            {
+
+                            premierNombre = Double.parseDouble(resultat.getText());
+                            operateur = texte;
+
+                            operation.setText(resultat.getText() + " " + operateur);
+                            resultat.setText("0");
+                            nouveauNombre = false;
+                        }
+                    }
+
+                    if (texte.equals("=") && !operateur.equals("")) 
+                    {
+
+                        double deuxiemeNombre = Double.parseDouble(resultat.getText());
+
+                        double res = 0;
+
+                        try {
+
+                            switch (operateur) 
+                            {
+
+                                case "+":
+                                    res = calc.add(premierNombre, deuxiemeNombre);
+                                    break;
+
+                                case "-":
+                                    res = calc.sub(premierNombre, deuxiemeNombre);
+                                    break;
+
+                                case "*":
+                                    res = calc.mul(premierNombre, deuxiemeNombre);
+                                    break;
+
+                                case "/":
+                                    res = calc.div(premierNombre, deuxiemeNombre);
+                                    break;
+                            }
+
+                            operation.setText(premierNombre + " " + operateur + " " + deuxiemeNombre + " =");
+
+                            resultat.setText(String.valueOf(res));
+
+                        } catch (ArithmeticException ex) {
+
+                            operation.setText("Division par zero");
+                            resultat.setText("0");
+
+                        } catch (java.rmi.RemoteException ex) {
+
+                            operation.setText("Erreur de connexion");
+                            resultat.setText("0");
+                        }
+
+                        operateur = "";
+                        nouveauNombre = true;
                     }
 
                 });
