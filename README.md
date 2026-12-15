@@ -2,8 +2,8 @@
 
 Projet TP SID — L3 ISIL
 
-[![Learning Lab](https://img.shields.io/badge/Documentation-Learning_Lab-2563EB?style=for-the-badge)](https://yasser645.github.io/Calculatrice-RMI/)
-[![Simulation RMI](https://img.shields.io/badge/Simulation-Comprendre_RMI-8B5CF6?style=for-the-badge)](https://yasser645.github.io/Calculatrice-RMI/#rmi)
+- [🌐 Accéder à la documentation interactive](https://yasser645.github.io/Calculatrice-RMI/)
+- [▶️ Lancer la simulation RMI](https://yasser645.github.io/Calculatrice-RMI/#rmi)
 
 Ce projet est une calculatrice client-serveur en Java. L'utilisateur saisit une opération dans une interface graphique Swing, mais le calcul est réalisé par un objet distant sur le serveur grâce à RMI (Remote Method Invocation).
 
