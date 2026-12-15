@@ -159,6 +159,31 @@ sequenceDiagram
 
 La méthode `formaterNombre()` supprime le suffixe `.0` lorsqu'il est présent.
 
+## Test sur deux ordinateurs
+
+Il est possible de tester l'application sur deux ordinateurs
+connectés au même réseau local.
+
+### PC 1 — Serveur
+
+- Récupérer l'adresse IP du PC.
+- Lancer `Serveur.java`.
+
+### PC 2 — Client
+
+Dans `Client.java`, remplacer `localhost` par l'adresse IP
+du serveur.
+
+```java
+CalculatriceInf calc = (CalculatriceInf)
+    Naming.lookup("rmi://192.168.1.10:1099/ref");
+```
+
+Lancer ensuite `Client.java`.
+
+Les opérations sont envoyées au serveur, qui effectue
+les calculs et renvoie les résultats au client.
+
 ## 7. Gestion des erreurs et de la connexion
 
 Le bloc `try/catch` permet de gérer les erreurs lors des appels distants.
